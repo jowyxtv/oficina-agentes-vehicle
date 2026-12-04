@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina Agentes Vehicle</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Oficina Agentes Vehicle</span>
+      <span class="live" id="live" title="Conexión con los hooks de Claude Code">● EN DIRECTO</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-label">Agentes</span><span class="kpi-value" id="kpi-agents">0</span></div>
+      <div class="kpi"><span class="kpi-label">Tokens hoy</span><span class="kpi-value" id="kpi-tokens">0</span></div>
+      <div class="kpi"><span class="kpi-label">Hoy por API</span><span class="kpi-value accent" id="kpi-cost">0 $</span></div>
+      <div class="kpi"><span class="kpi-label">Total por API</span><span class="kpi-value" id="kpi-total">0 $</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <canvas id="map" aria-label="Mapa de la ITV con los agentes trabajando"></canvas>
+      <div class="stage-tools">
+        <label class="toggle"><input type="checkbox" id="opt-stations" checked> Rótulos de puestos</label>
+      </div>
+      <div class="empty-hint" id="empty-hint" hidden>
+        No hay agentes trabajando ahora mismo.<br>
+        Abre una sesión de Claude Code y aparecerá un inspector entrando por la derecha.
+      </div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="agents" role="tab">Agentes</button>
+        <button class="tab" data-tab="usage" role="tab">Gasto</button>
+        <button class="tab" data-tab="help" role="tab">Leyenda</button>
+      </nav>
+
+      <div class="panel" id="panel-agents"></div>
+
+      <div class="panel" id="panel-usage" hidden></div>
+
+      <div class="panel" id="panel-help" hidden>
+        <h3>Cómo funciona</h3>
+        <p>Cada sesión de Claude Code es un <b>inspector</b>. Entra por la derecha (como los coches) y se mueve por su línea según lo que esté haciendo:</p>
+        <ul class="legend">
+          <li><span class="dot gases"></span><b>Gases</b> (el ordenador): comandos, búsquedas web, conectores, subagentes…</li>
+          <li><span class="dot frenometro"></span><b>Frenómetro</b>: está editando o escribiendo archivos.</li>
+          <li><span class="dot holguras"></span><b>Holguras</b> (el foso): está leyendo o buscando en archivos.</li>
+          <li><span class="dot rest"></span><b>Descanso</b> (delante del edificio): ha terminado y espera tu mensaje.</li>
+        </ul>
+        <p>Bocadillos: <b>…</b> pensando · <b class="warn">¡Permiso!</b> te está pidiendo permiso · <b class="err">Error</b> una herramienta ha fallado.</p>
+        <p>Los dos primeros agentes van a la <b>Línea 1</b> y la <b>Línea 2</b>; si hay más, usan la línea de pesados. Los subagentes trabajan en la línea de su agente principal.</p>
+        <h3>Personajes</h3>
+        <p>Pulsa el retrato de un agente para elegir su personaje. Se recuerda por proyecto (y por tipo de subagente), así que la próxima vez saldrá el mismo.</p>
+        <h3>Gasto</h3>
+        <p>La pestaña <b>Gasto</b> calcula lo que habrías pagado si todo esto hubiera sido por la API de Anthropic, con los precios oficiales de cada modelo (incluida la caché). Con la suscripción <b>no pagas esto</b>: es solo una referencia. El historial se guarda en tu PC y se acumula día a día.</p>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="picker">
+    <form method="dialog" class="picker-head">
+      <div>
+        <h2 id="picker-title">Elegir personaje</h2>
+        <p id="picker-sub" class="muted"></p>
+      </div>
+      <button class="btn ghost" value="cancel" aria-label="Cerrar">✕</button>
+    </form>
+    <input type="search" id="picker-search" placeholder="Buscar personaje…" autocomplete="off">
+    <div class="picker-grid" id="picker-grid"></div>
+    <div class="picker-foot">
+      <button class="btn ghost" id="picker-auto">Volver a automático</button>
+    </div>
+  </dialog>
+
+  <script src="/ui/layout.js"></script>
+  <script src="/ui/gestures.js"></script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

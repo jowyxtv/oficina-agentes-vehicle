@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Oficina Agentes Vehicle · mini</title>
+  <style>
+    html, body {
+      margin: 0; height: 100%; background: transparent; overflow: hidden;
+      font: 600 12px/1.25 system-ui, "Segoe UI", sans-serif; color: #fff;
+      user-select: none;
+    }
+    /* Se arrastra con el ratón desde cualquier sitio (lo gestiona mini.js) */
+    body { display: flex; align-items: flex-end; justify-content: flex-end; cursor: grab; }
+    body.dragging, body.dragging * { cursor: grabbing !important; }
+    #row { display: flex; align-items: flex-end; gap: 6px; padding: 4px 6px 6px; }
+    .ag {
+      width: 112px; display: flex; flex-direction: column; align-items: center;
+    }
+    .ag.sub { width: 96px; }
+    .bubble {
+      max-width: 108px; padding: 4px 7px; border-radius: 9px; text-align: center;
+      background: rgba(255,255,255,.96); color: #15181d; font-size: 11px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.35); position: relative; margin-bottom: 4px;
+    }
+    .bubble .txt {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; line-height: 14px; max-height: 28px; word-break: break-word;
+    }
+    .bubble::after {
+      content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%);
+      border: 5px solid transparent; border-bottom: 0; border-top-color: inherit;
+    }
+    .bubble { border-top-color: rgba(255,255,255,.96); }
+    .bubble.Working { border-top-color: #e9f2ff; background: #e9f2ff; }
+    .bubble.Thinking { background: #f1ebff; border-top-color: #f1ebff; }
+    .bubble.Help { background: #f5c400; border-top-color: #f5c400; animation: pulse 0.9s ease-in-out infinite; }
+    .bubble.Error { background: #ef4f4f; border-top-color: #ef4f4f; color: #fff; }
+    .bubble.Done { background: #22b35a; border-top-color: #22b35a; color: #fff; }
+    .bubble.Waiting { background: rgba(255,255,255,.75); border-top-color: rgba(255,255,255,.75); }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    canvas { width: 80px; height: 98px; image-rendering: pixelated; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); pointer-events: none; }
+    .ag.sub canvas { width: 66px; height: 81px; }
+    .name {
+      margin-top: -2px; max-width: 108px; padding: 1px 7px; border-radius: 6px;
+      background: rgba(14,16,20,.82); font-size: 11px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ag.sub .name { background: rgba(60,40,110,.88); }
+    .time { font: 700 10px ui-monospace, Consolas, monospace; color: #fff; text-shadow: 0 1px 2px #000; margin-top: 1px; }
+    .empty {
+      background: rgba(18,21,26,.88); border: 1px solid #313845; border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; display: flex; gap: 8px; align-items: center;
+    }
+    .empty .mark {
+      width: 14px; height: 14px; border-radius: 3px;
+      background: repeating-linear-gradient(-45deg, #f5c400 0 3px, #111 3px 6px);
+    }
+  </style>
+</head>
+<body>
+  <div id="row"></div>
+  <script src="/ui/gestures.js"></script>
+  <script src="/ui/mini.js"></script>
+</body>
+</html>
